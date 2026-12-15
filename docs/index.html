@@ -1,246 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <meta name="description" content="Rakim Spriggs' computer science ePortfolio, featuring mobile apps, game development, Unreal Engine 5, AI, full-stack development, and computer graphics.">
-  <title>Rakim Spriggs | Computer Science ePortfolio</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0d12;
-      --panel: #131722;
-      --panel-2: #191f2b;
-      --text: #f2f4f8;
-      --muted: #a9b1c1;
-      --accent: #f04b55;
-      --line: #2b3342;
-      --max: 1080px;
-      --pointer-x: 78%;
-      --pointer-y: 12%;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(300px circle at var(--pointer-x) var(--pointer-y), rgba(240, 75, 85, .22), transparent 68%),
-        radial-gradient(ellipse at top right, #22202a 0, var(--bg) 42rem);
-      color: var(--text);
-      position: relative;
-      isolation: isolate;
-      font-family: "Instrument Sans", Arial, Helvetica, sans-serif;
-      line-height: 1.65;
-    }
-    a { color: #ff7c83; text-underline-offset: 4px; }
-    a:hover { color: #ffd0d2; }
-    .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
-    header { border-bottom: 1px solid var(--line); }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 1.1rem 0;
-    }
-    .brand { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .brand span { color: var(--accent); }
-    nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .94rem; }
-    nav a:hover { color: var(--text); }
-    .hero { padding: 5.2rem 0 4.2rem; }
-    .eyebrow {
-      color: var(--accent); font-size: .78rem; font-weight: 800;
-      letter-spacing: .18em; text-transform: uppercase;
-    }
-    h1 { font-size: clamp(2.5rem, 7vw, 5.1rem); line-height: 1.03; letter-spacing: -.045em; margin: .8rem 0 1.2rem; max-width: 850px; }
-    h1 span { color: var(--accent); }
-    .lead { max-width: 720px; color: var(--muted); font-size: 1.15rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
-    .button {
-      display: inline-block; padding: .78rem 1.05rem; border: 1px solid var(--line);
-      border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 700;
-      background: var(--panel);
-    }
-    .button.primary { background: var(--accent); color: #16090b; border-color: var(--accent); }
-    section { padding: 2.8rem 0; }
-    .section-head { margin-bottom: 1.3rem; }
-    h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); margin: 0 0 .4rem; letter-spacing: -.025em; }
-    .section-head p, .muted { color: var(--muted); margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .card {
-      border: 1px solid var(--line); background: linear-gradient(150deg, var(--panel-2), var(--panel));
-      border-radius: 12px; padding: 1.3rem; min-width: 0;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .30), 0 0 0 1px rgba(240, 75, 85, .05);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240, 75, 85, .55);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, .42), 0 0 30px rgba(240, 75, 85, .20);
-    }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-    .tag { display: inline-block; color: #ffc2c5; background: #3a2028; border-radius: 4px; padding: .2rem .45rem; font-size: .75rem; font-weight: 700; margin-bottom: .65rem; }
-    h3 { margin: .1rem 0 .45rem; font-size: 1.2rem; }
-    .card p { color: var(--muted); margin: .4rem 0 .8rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
-    .skills span { border: 1px solid var(--line); border-radius: 999px; padding: .38rem .7rem; color: var(--muted); font-size: .9rem; }
-    .outcomes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
-    .outcome { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: .9rem; }
-    .outcome strong { color: var(--accent); display: block; font-size: 1.05rem; }
-    .outcome span { color: var(--muted); font-size: .88rem; }
-    .notice { border-left: 3px solid var(--accent); background: var(--panel); padding: .9rem 1rem; color: var(--muted); border-radius: 0 8px 8px 0; }
-    footer { margin-top: 2rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 720px) {
-      .nav { align-items: flex-start; flex-direction: column; }
-      .hero { padding: 3.6rem 0 2.8rem; }
-      .grid { grid-template-columns: 1fr; }
-      .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  </style>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rakim Spriggs' SNHU CS-499 computer science ePortfolio: software engineering, algorithms, and database capstone artifacts.">
+<title>Rakim Spriggs | CS-499 ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#121722;--panel2:#171e2b;--text:#f4f6fa;--muted:#aab4c4;--silver:#c4ccd7;--line:#2b3544;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#263244 0,transparent 42rem),var(--bg);color:var(--text);font:400 16px/1.7 Manrope,Arial,sans-serif}
+a{color:#d5deea;text-underline-offset:4px}a:hover{color:#fff}.wrap{width:min(var(--max),calc(100% - 2rem));margin:auto}
+header{border-bottom:1px solid var(--line);background:rgba(9,11,16,.82);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}.brand{font:700 1rem 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase}.brand b{color:var(--silver)}nav{display:flex;gap:1.2rem;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.9rem}
+.hero{padding:5.3rem 0 4rem}.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);font-weight:800}.hero h1{font:700 clamp(2.7rem,7vw,5.6rem)/.99 'Space Grotesk';letter-spacing:-.055em;max-width:900px;margin:1rem 0 1.3rem}.hero h1 span{color:var(--silver)}.lead{max-width:760px;color:var(--muted);font-size:1.1rem}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}.btn{display:inline-block;border:1px solid #647184;border-radius:8px;padding:.75rem 1rem;text-decoration:none;font-weight:800;background:#151c28;color:var(--text)}.btn.primary{background:linear-gradient(135deg,#e3e8ef,#8e9bac);color:#10141b;border-color:#d5dce6}
+section{padding:2.7rem 0}.head{margin-bottom:1.25rem}.head h2{font:600 clamp(1.7rem,4vw,2.3rem)/1.1 'Space Grotesk';margin:0 0 .45rem}.head p,.muted{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{border:1px solid var(--line);border-radius:14px;padding:1.35rem;background:linear-gradient(145deg,var(--panel2),var(--panel));min-width:0;box-shadow:0 14px 38px #0005}.tag{display:inline-block;color:#d9e0e9;background:#2a3443;border:1px solid #455366;border-radius:5px;padding:.18rem .48rem;font-size:.73rem;font-weight:800;letter-spacing:.04em}.card h3{font:600 1.25rem 'Space Grotesk';margin:.8rem 0 .4rem}.card p{color:var(--muted);margin:.35rem 0 .9rem}.card a{font-weight:700}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+.skills{display:flex;gap:.55rem;flex-wrap:wrap}.skills span{border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;color:var(--muted);font-size:.88rem}
+.outcomes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}.outcome{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem}.outcome strong{font:700 1.2rem 'Space Grotesk';color:var(--silver);display:block}.outcome span{font-size:.82rem;color:var(--muted)}
+.notice{border-left:3px solid var(--silver);background:#141b26;padding:1rem 1.1rem;border-radius:0 9px 9px 0;color:var(--muted)}.statuslist{padding-left:1.2rem;color:var(--muted)}.statuslist li{margin:.45rem 0}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.hero{padding:3.5rem 0 2.5rem}.grid,.two{grid-template-columns:1fr}.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">Rakim <span>Spriggs</span></div>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#outcomes">CS-499 Outcomes</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero wrap">
-      <div class="eyebrow">Computer Science ePortfolio</div>
-      <h1>Learning by building <span>real projects.</span></h1>
-      <p class="lead">I’m a computer science student at Southern New Hampshire University building projects in software development, game development, artificial intelligence, and interactive applications. This portfolio highlights selected coursework and the skills I’ve developed by building, testing, debugging, and improving these projects.</p>
-      <div class="actions">
-        <a class="button primary" href="#projects">Explore projects</a>
-        <a class="button" href="https://github.com/rakim0112">View GitHub profile</a>
-      </div>
-    </section>
-
-    <section id="about" class="wrap">
-      <div class="section-head">
-        <h2>About</h2>
-        <p>Atlanta, Georgia · B.S. Computer Science</p>
-      </div>
-      <p class="muted">My coursework has included building an Android event tracker, training an intelligent agent, and developing an Unreal Engine 5 arena shooter with player combat, enemy AI, health systems, animations, and a gameplay HUD. I have also worked with full-stack applications and interactive 3D graphics. These projects have helped me practice organizing systems, testing features, debugging behavior, and improving the player or user experience. I’m continuing to develop these skills through my capstone work.</p>
-    </section>
-
-    <section id="projects" class="wrap">
-      <div class="section-head">
-        <h2>Selected projects</h2>
-        <p>Coursework projects from different areas of computer science.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <span class="tag">Software Engineering · CS-360</span>
-          <h3>EVENT / 47 — Android Event Tracker</h3>
-          <p>An Android application built with Java and SQLite to help users create, view, edit, filter, and manage events. The capstone enhancement plan focuses on modular architecture, input validation, error handling, and stronger persistence testing.</p>
-          <a href="https://github.com/rakim0112/CS-360-Event-Tracker">View source repository</a>
-        </article>
-        <article class="card">
-          <span class="tag">Algorithms · CS-370</span>
-          <h3>Pirate Intelligent Agent</h3>
-          <p>A reinforcement-learning project that trains an agent to navigate a maze and reach a goal. Planned improvements focus on repeatable experiments, training metrics, and comparisons of learning strategies.</p>
-          <a href="https://github.com/rakim0112/CS-370-10722-M01-Current-Emerging-Trends-in-CS-2026-">View source repository</a>
-        </article>
-        <article class="card">
-          <span class="tag">Game Development · GAM-207</span>
-          <h3>Unreal Engine 5 Arena Shooter</h3>
-          <p>A first-person arena shooter prototype built in Unreal Engine 5.7. Gameplay systems include player movement and projectile combat, enemy patrol and chase behavior, damage and health management, respawning, a player HUD, animations, and health and speed pickups. Planned capstone enhancements focus on clearer system documentation, organized Blueprint logic, and testing evidence.</p>
-          <a href="https://github.com/rakim0112/GAM207-Arena-Shooter">View source repository</a>
-        </article>
-        <article class="card">
-          <span class="tag">Full-Stack Development · CS-465</span>
-          <h3>Travlr Getaways</h3>
-          <p>A full-stack travel application using Angular, Node.js, Express, MongoDB, REST APIs, and authenticated administrative functionality.</p>
-          <a href="https://github.com/rakim0112/CS465-Fullstack">View source repository</a>
-        </article>
-        <article class="card">
-          <span class="tag">Graphics · CS-330</span>
-          <h3>3D Music Production Workstation</h3>
-          <p>An interactive 3D environment created with C++, OpenGL, and GLSL, using scene objects, textures, lighting, materials, and camera controls.</p>
-          <a href="https://github.com/rakim0112/-CS-330">View source repository</a>
-        </article>
-        <article class="card">
-          <span class="tag">Cloud Development · CS-470</span>
-          <h3>Cloud-Based Full-Stack Application</h3>
-          <p>A full-stack project exploring containerization, Docker Compose, cloud hosting preparation, AWS S3, serverless integration, and deployment troubleshooting.</p>
-          <a href="https://github.com/rakim0112/CS-470-10193-M01-Full-Stack-Development-II-2026-C-4-Ju">View source repository</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" class="wrap">
-      <div class="section-head">
-        <h2>Technical skills</h2>
-        <p>Tools and concepts used across my coursework and projects.</p>
-      </div>
-      <div class="skills">
-        <span>Python</span><span>Java</span><span>C++</span><span>JavaScript</span><span>TypeScript</span>
-        <span>HTML/CSS</span><span>Android Studio</span><span>SQLite</span><span>MongoDB</span>
-        <span>CRUD</span><span>REST APIs</span><span>Angular</span><span>Node.js</span>
-        <span>Express</span><span>Git/GitHub</span><span>Docker</span><span>AWS</span>
-        <span>OpenGL</span><span>Unreal Engine 5</span><span>Blueprints</span><span>Gameplay systems</span><span>Game AI</span><span>Testing and debugging</span><span>Input validation</span>
-      </div>
-    </section>
-
-    <section id="outcomes" class="wrap">
-      <div class="section-head">
-        <h2>CS-499 course outcomes</h2>
-        <p>My capstone work is planned around five connected areas of professional practice.</p>
-      </div>
-      <div class="outcomes">
-        <div class="outcome"><strong>01</strong><span>Collaboration and design decisions</span></div>
-        <div class="outcome"><strong>02</strong><span>Professional communication</span></div>
-        <div class="outcome"><strong>03</strong><span>Algorithms and problem-solving</span></div>
-        <div class="outcome"><strong>04</strong><span>Tools, testing, and implementation</span></div>
-        <div class="outcome"><strong>05</strong><span>Security and data protection</span></div>
-      </div>
-      <p class="notice" style="margin-top: 1rem;">Capstone enhancements are in progress. As work is completed, this portfolio will be updated with before-and-after examples, test evidence, code review materials, and reflection narratives. Planned changes are not represented as completed results.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">© <span id="year">2026</span> Rakim Spriggs · Computer Science ePortfolio · <a href="https://github.com/rakim0112">GitHub</a></div>
-  </footer>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const year = document.getElementById("year");
-      if (year) year.textContent = new Date().getFullYear();
-
-      // Pointer lighting follows the cursor without a continuous animation.
-      // Keep it available across pointer and reduced-motion configurations.
-      let frameRequested = false;
-      let pointerX = 78;
-      let pointerY = 12;
-
-      window.addEventListener("pointermove", (event) => {
-        pointerX = (event.clientX / window.innerWidth) * 100;
-        pointerY = ((event.clientY + window.scrollY) / Math.max(document.documentElement.scrollHeight, window.innerHeight)) * 100;
-        if (frameRequested) return;
-        frameRequested = true;
-        window.requestAnimationFrame(() => {
-          root.style.setProperty("--pointer-x", pointerX + "%");
-          root.style.setProperty("--pointer-y", pointerY + "%");
-          frameRequested = false;
-        });
-      }, { passive: true });
-    })();
-  </script>
-</body>
-</html>
+<header><div class="wrap nav"><div class="brand">RAKIM <b>SPRIGGS</b></div><nav aria-label="Main navigation"><a href="#about">About</a><a href="#artifacts">Capstone</a><a href="#outcomes">Outcomes</a><a href="#skills">Skills</a><a href="#verification">Verification</a></nav></div></header>
+<main>
+<section class="hero wrap"><div class="eyebrow">Southern New Hampshire University · CS-499</div><h1>Building systems.<br><span>Testing what matters.</span></h1><p class="lead">I’m a computer science student focused on practical software development, application design, algorithms, and data systems. This ePortfolio presents my CS-499 capstone artifacts, the enhancements made to each, the reasoning behind those decisions, and the evidence available to evaluate the results.</p><div class="actions"><a class="btn primary" href="#artifacts">Explore capstone artifacts</a><a class="btn" href="https://github.com/rakim0112">GitHub profile</a></div></section>
+<section id="about" class="wrap"><div class="head"><h2>About</h2><p>B.S. Computer Science · Southern New Hampshire University</p></div><div class="two"><div class="panel"><p class="muted">My coursework has involved building an Android event tracker, developing a reinforcement-learning agent, working with MongoDB-backed data access, creating full-stack applications, and developing interactive 3D projects. Across these projects, I have practiced breaking requirements into implementable components, validating input, debugging, testing, documenting design decisions, and communicating technical tradeoffs.</p></div><div class="panel"><strong>Professional focus</strong><p class="muted">Software development · QA and testing · Application support · Data and database systems · Technical problem-solving</p></div></div></section>
+<section id="artifacts" class="wrap"><div class="head"><h2>CS-499 capstone artifacts</h2><p>Three distinct artifacts selected for the approved enhancement categories.</p></div><div class="grid">
+<article class="card"><span class="tag">01 · SOFTWARE DESIGN & ENGINEERING</span><h3>EVENT/47 — Event-Tracking Android App</h3><p>Java and SQLite Android application for creating, viewing, editing, and managing event records. The enhancement work strengthens validation and error handling and documents persistence and permission-related test boundaries.</p><p><strong>Verified check:</strong> 11 standalone JVM validation checks passed. Full Android build/emulator regression, SQLite restart persistence, and actual SMS delivery were not verified.</p><a href="https://github.com/rakim0112/CS-360-Event-Tracker">Source repository →</a></article>
+<article class="card"><span class="tag">02 · ALGORITHMS & DATA STRUCTURES</span><h3>Pirate Intelligent Agent</h3><p>Reinforcement-learning project using Q-learning to train an agent to navigate a maze and reach a goal. Enhancement documentation explains the learning strategy, bounded outcome history, experiment metrics, and reproducibility considerations.</p><p><strong>Verified checks:</strong> 20 unit tests passed. Tabular Q-learning benchmark results are documented. Full DQN training was not run because required course support modules and dependencies were unavailable.</p><a href="https://github.com/rakim0112/CS-370-10722-M01-Current-Emerging-Trends-in-CS-2026-">Source repository →</a></article>
+<article class="card"><span class="tag">03 · DATABASES</span><h3>Grazioso Salvare Animal Rescue Dashboard</h3><p>Python/MongoDB CRUD artifact focused on data access for an animal-rescue dashboard. The enhancement adds safer input handling, configurable connection behavior, bounded reads, and validation of update operations.</p><p><strong>Verified checks:</strong> 6 fake-client tests passed. Live MongoDB, AAC dataset, dashboard integration, and live query/performance checks were not verified.</p><a href="https://github.com/rakim0112/CS340">CS-340 source repository →</a></article>
+</div></section>
+<section class="wrap"><div class="head"><h2>Supplementary project work</h2><p>Additional coursework that demonstrates broader technical interests; not a replacement for the three capstone artifacts.</p></div><div class="panel"><span class="tag">GAM-207 · UNREAL ENGINE 5</span><h3 style="font-family:'Space Grotesk';margin:.7rem 0 .35rem">Arena Shooter</h3><p class="muted">A first-person arena shooter prototype with player movement and projectile combat, enemy behavior, health and damage systems, respawning, HUD elements, animations, and pickups.</p><a href="https://github.com/rakim0112/GAM207-Arena-Shooter">View source repository →</a></div></section>
+<section id="outcomes" class="wrap"><div class="head"><h2>Course outcomes</h2><p>Evidence of professional practice across the capstone and related coursework.</p></div><div class="outcomes"><div class="outcome"><strong>01</strong><span>Collaborative environments and design decisions</span></div><div class="outcome"><strong>02</strong><span>Professional communication</span></div><div class="outcome"><strong>03</strong><span>Algorithms and data structures</span></div><div class="outcome"><strong>04</strong><span>Tools, testing, and implementation</span></div><div class="outcome"><strong>05</strong><span>Security mindset and data practices</span></div></div></section>
+<section id="skills" class="wrap"><div class="head"><h2>Technical skills</h2><p>Languages, platforms, and practices used across coursework and projects.</p></div><div class="skills"><span>Python</span><span>Java</span><span>C++</span><span>JavaScript</span><span>TypeScript</span><span>HTML/CSS</span><span>Android Studio</span><span>SQLite</span><span>MongoDB</span><span>CRUD</span><span>REST APIs</span><span>Angular</span><span>Node.js</span><span>Express</span><span>Git/GitHub</span><span>Docker</span><span>AWS</span><span>OpenGL</span><span>Unreal Engine 5</span><span>Blueprints</span><span>Testing and debugging</span><span>Input validation</span></div></section>
+<section id="verification" class="wrap"><div class="head"><h2>Verification and submission notes</h2><p>Results are reported with their actual scope and limitations.</p></div><div class="notice">The final working package contains the three enhanced artifacts, narratives, professional self-assessment, course-outcome crosswalk, Week Six journal, and a recording script. The following items require evidence outside this static website before the capstone can be described as fully submitted and finalized.</div><ul class="statuslist"><li>Confirm milestone submission and grade records in the SNHU learning management system.</li><li>Record and submit your own code-review walkthrough. The included AI-produced study walkthrough is supplementary and is not a substitute for your recording.</li><li>Complete any available live-environment checks: Android integration/persistence/SMS, full DQN training with the original course support files, and live MongoDB/dashboard integration.</li><li>Capture a screenshot of this published homepage with its URL for the ePortfolio requirement.</li></ul></section>
+</main><footer><div class="wrap">Rakim Spriggs · CS-499 Computer Science ePortfolio · Southern New Hampshire University</div></footer>
+</body></html>
